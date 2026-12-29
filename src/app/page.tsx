@@ -1,10 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CalendarIcon, GraduationCapIcon, MapPinIcon, BookOpenIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  CalendarIcon,
+  GraduationCapIcon,
+  MapPinIcon,
+  BookOpenIcon,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Countdown } from "@/components/site/countdown";
 import { Section, SectionHeading } from "@/components/site/section";
 import { pastEditions, site, topics } from "@/lib/site";
@@ -13,8 +25,16 @@ import { cn } from "@/lib/utils";
 const facts = [
   { icon: CalendarIcon, label: "Dates", value: site.dates },
   { icon: MapPinIcon, label: "Venue", value: "IIT Indore, Madhya Pradesh" },
-  { icon: GraduationCapIcon, label: "Edition", value: "12th in the CVIP series" },
-  { icon: BookOpenIcon, label: "Proceedings", value: "Details to be announced" },
+  {
+    icon: GraduationCapIcon,
+    label: "Edition",
+    value: "12th in the CVIP series",
+  },
+  {
+    icon: BookOpenIcon,
+    label: "Proceedings",
+    value: "Details to be announced",
+  },
 ];
 
 export default function HomePage() {
@@ -32,31 +52,57 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/75 to-navy-deep/30" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:py-32">
-          <div className="space-y-7">
-            <Badge className="border-white/25 bg-white/10 px-3 py-3 text-white">
-              {site.edition} International Conference · Hosted by {site.hostShort}
+          <div className="min-w-0 space-y-7">
+            <Badge className="h-auto max-w-full border-white/25 bg-white/10 px-3 py-1.5 text-left leading-snug whitespace-normal text-white">
+              {site.edition} International Conference
             </Badge>
             <h1 className="text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
               CVIP <span className="text-sky-300">2027</span>
             </h1>
-            <p className="max-w-xl text-xl text-white/85 sm:text-2xl">{site.fullName}</p>
+            <p className="max-w-xl text-xl text-white/85 sm:text-2xl">
+              {site.fullName}
+            </p>
             <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/85">
-              <span className="inline-flex items-center gap-2"><CalendarIcon className="size-4" />{site.dates}</span>
-              <span className="inline-flex items-center gap-2"><MapPinIcon className="size-4" />{site.city}</span>
+              <span className="inline-flex items-center gap-2">
+                <CalendarIcon className="size-4" />
+                {site.dates}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <MapPinIcon className="size-4" />
+                {site.city}
+              </span>
             </p>
             <Countdown target={site.start} />
             <div className="flex flex-wrap gap-3 pt-1">
-              <Link href="/call-for-papers" className={cn(buttonVariants({ size: "lg" }), "h-11 bg-white px-5 text-navy hover:bg-white/90")}>
+              <Link
+                href="/call-for-papers"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-11 bg-white px-5 text-navy hover:bg-white/90",
+                )}
+              >
                 Call for papers <ArrowRightIcon />
               </Link>
-              <Link href="/venue" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 border-white/40 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white")}>
+              <Link
+                href="/venue"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-11 border-white/40 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white",
+                )}
+              >
                 Venue & travel
               </Link>
             </div>
           </div>
           <div className="hidden justify-self-end lg:block">
             <div className="rotate-1 rounded-3xl bg-white p-4 shadow-2xl ring-1 ring-white/30">
-              <Image src="/images/cvip-2027-logo.png" alt="CVIP 2027 IIT Indore, 8 to 11 December 2027" width={520} height={173} className="h-auto w-[30rem] max-w-full" />
+              <Image
+                src="/images/cvip-2027-logo.png"
+                alt="CVIP 2027 IIT Indore, 8 to 11 December 2027"
+                width={520}
+                height={173}
+                className="h-auto w-[30rem] max-w-full"
+              />
             </div>
           </div>
         </div>
@@ -68,9 +114,13 @@ export default function HomePage() {
           <Card className="grid gap-0 bg-card py-0 shadow-lg sm:grid-cols-2 xl:grid-cols-4 xl:divide-x [&>div]:border-b [&>div]:last:border-b-0 sm:[&>div:nth-last-child(-n+2)]:border-b-0 xl:[&>div]:border-b-0">
             {facts.map((f) => (
               <div key={f.label} className="flex items-start gap-3 p-5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><f.icon className="size-5" /></span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <f.icon className="size-5" />
+                </span>
                 <div>
-                  <p className="text-base font-semibold tracking-wider text-muted-foreground uppercase">{f.label}</p>
+                  <p className="text-base font-semibold tracking-wider text-muted-foreground uppercase">
+                    {f.label}
+                  </p>
                   <p className="font-medium">{f.value}</p>
                 </div>
               </div>
@@ -83,32 +133,70 @@ export default function HomePage() {
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="About the conference" title="A meeting place for India's vision community" className="mb-6" />
+            <SectionHeading
+              eyebrow="About the conference"
+              title="A meeting place for India's vision community"
+              className="mb-6"
+            />
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
               <p>
-                CVIP is an annual international conference that brings together researchers, students, practitioners and
-                industry from across India and abroad to present and discuss advances in computer vision, image
-                processing and allied areas of artificial intelligence.
+                CVIP is an annual international conference that brings together
+                researchers, students, practitioners and industry from across
+                India and abroad to present and discuss advances in computer
+                vision, image processing and allied areas of artificial
+                intelligence.
               </p>
               <p>
-                In December 2027 the twelfth edition comes to {site.host}, on its Simrol campus in Indore, for four days of
-                keynotes, technical sessions, tutorials and conversation.
+                In December 2027 the twelfth edition comes to {site.host}, on
+                its Simrol campus in Indore, for four days of keynotes,
+                technical sessions, tutorials and conversation.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}>Learn more</Link>
-              <Link href="/committee" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-10 px-4")}>Meet the committee</Link>
+              <Link
+                href="/about"
+                className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}
+              >
+                Learn more
+              </Link>
+              <Link
+                href="/committee"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-10 px-4",
+                )}
+              >
+                Meet the committee
+              </Link>
             </div>
           </div>
           <div className="relative grid grid-cols-2 gap-4">
             <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl shadow-md">
-              <Image src="/images/lrc-facade.jpg" alt="Learning Resource Centre, IIT Indore" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+              <Image
+                src="/images/lrc-facade.jpg"
+                alt="Learning Resource Centre, IIT Indore"
+                fill
+                sizes="(min-width:1024px) 40vw, 90vw"
+                className="object-cover"
+              />
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
-              <Image src="/images/nalanda.jpg" alt="Nalanda Auditorium" fill sizes="(min-width:1024px) 20vw, 45vw" className="object-cover" />
+              <Image
+                src="/images/nalanda.jpg"
+                alt="Nalanda Auditorium"
+                fill
+                sizes="(min-width:1024px) 20vw, 45vw"
+                className="object-cover"
+              />
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
-              <Image src="/images/pod.jpg" alt="Residential PODs reflected in water" fill sizes="(min-width:1024px) 20vw, 45vw" className="object-cover" />
+              <Image
+                src="/images/pod.jpg"
+                alt="Residential PODs reflected in water"
+                fill
+                sizes="(min-width:1024px) 20vw, 45vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
@@ -130,7 +218,10 @@ export default function HomePage() {
               <CardContent>
                 <ul className="space-y-2.5 text-lg text-muted-foreground">
                   {t.items.map((i) => (
-                    <li key={i} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />{i}</li>
+                    <li key={i} className="flex gap-2">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                      {i}
+                    </li>
                   ))}
                 </ul>
               </CardContent>
@@ -143,18 +234,40 @@ export default function HomePage() {
       <Section tone="navy">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-white/15">
-            <Image src="/images/auditorium.jpg" alt="Lecture hall with tiered seating at IIT Indore" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
+            <Image
+              src="/images/auditorium.jpg"
+              alt="Lecture hall with tiered seating at IIT Indore"
+              fill
+              sizes="(min-width:1024px) 40vw, 90vw"
+              className="object-cover"
+            />
           </div>
           <div>
-            <SectionHeading inverted eyebrow="Host institute" title="Indian Institute of Technology Indore" className="mb-6" />
+            <SectionHeading
+              inverted
+              eyebrow="Host institute"
+              title="Indian Institute of Technology Indore"
+              className="mb-6"
+            />
             <div className="space-y-4 text-lg leading-relaxed text-white/80">
               <p>
-                IIT Indore is one of the newer Indian Institutes of Technology, set on a modern campus at Simrol on the
-                Khandwa Road outside Indore, a city known for its food, culture and strong connectivity.
+                IIT Indore is one of the newer Indian Institutes of Technology,
+                set on a modern campus at Simrol on the Khandwa Road outside
+                Indore, a city known for its food, culture and strong
+                connectivity.
               </p>
-              <p>The campus offers large auditoriums, and a central Learning Resource Centre, all within one campus.</p>
+              <p>
+                The campus offers large auditoriums, and a central Learning
+                Resource Centre, all within one campus.
+              </p>
             </div>
-            <Link href="/venue" className={cn(buttonVariants({ size: "lg" }), "mt-8 h-10 bg-white px-4 text-navy hover:bg-white/90")}>
+            <Link
+              href="/venue"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-8 h-10 bg-white px-4 text-navy hover:bg-white/90",
+              )}
+            >
               Plan your visit <ArrowRightIcon />
             </Link>
           </div>
@@ -177,7 +290,9 @@ export default function HomePage() {
                   <Badge>Upcoming</Badge>
                   <CardTitle>2027 · {site.edition} edition</CardTitle>
                 </div>
-                <CardDescription>{site.host} · {site.dates}</CardDescription>
+                <CardDescription>
+                  {site.host} · {site.dates}
+                </CardDescription>
               </CardHeader>
             </Card>
           </li>
@@ -186,14 +301,25 @@ export default function HomePage() {
               <span className="absolute top-6 -left-[calc(1.5rem+5px)] size-2.5 rounded-full bg-primary/40 sm:-left-[calc(2rem+5px)]" />
               <Card>
                 <CardHeader>
-                  <CardTitle>{e.year} · {e.edition} edition</CardTitle>
-                  <CardDescription>{e.host}, {e.place}{e.dates ? ` · ${e.dates}` : ""}</CardDescription>
+                  <CardTitle>
+                    {e.year} · {e.edition} edition
+                  </CardTitle>
+                  <CardDescription>
+                    {e.host}, {e.place}
+                    {e.dates ? ` · ${e.dates}` : ""}
+                  </CardDescription>
                 </CardHeader>
               </Card>
             </li>
           ))}
         </ol>
-        <Link href="/past-editions" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-8 h-10 px-4")}>
+        <Link
+          href="/past-editions"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "mt-8 h-10 px-4",
+          )}
+        >
           All past editions <ArrowRightIcon />
         </Link>
       </Section>
