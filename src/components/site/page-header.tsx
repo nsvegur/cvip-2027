@@ -17,10 +17,10 @@ export function PageHeader({
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/40" />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         {eyebrow && (
-          <p className="mb-3 text-sm font-medium tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
+          <p className="mb-3 text-lg font-medium tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
         )}
         <h1 className="text-4xl font-semibold sm:text-5xl">{title}</h1>
-        {description && <p className="mt-4 max-w-2xl text-lg text-white/80">{description}</p>}
+        {description && <p className="mt-4 max-w-3xl text-xl text-white/80">{description}</p>}
       </div>
     </section>
   );

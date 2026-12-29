@@ -57,7 +57,7 @@ export default function VenuePage() {
             <Card key={t.title}>
               <CardHeader>
                 <span className="mb-2 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary"><t.icon className="size-5" /></span>
-                <CardTitle className="text-lg">{t.title}</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
               </CardHeader>
               <CardContent className="text-muted-foreground">{t.body}</CardContent>
             </Card>

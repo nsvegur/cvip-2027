@@ -15,7 +15,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "scroll-mt-20 py-16 sm:py-20",
+        "scroll-mt-20 py-20 sm:py-28",
         tone === "muted" && "bg-muted/60",
         tone === "navy" && "bg-navy text-white",
         className,
@@ -42,13 +42,13 @@ export function SectionHeading({
   return (
     <div className={cn("mb-10 max-w-2xl", className)}>
       {eyebrow && (
-        <p className={cn("mb-2 text-sm font-semibold tracking-[0.16em] uppercase", inverted ? "text-sky-300" : "text-primary")}>
+        <p className={cn("mb-2 text-lg font-semibold tracking-[0.16em] uppercase", inverted ? "text-sky-300" : "text-primary")}>
           {eyebrow}
         </p>
       )}
       <h2 className="text-3xl font-semibold sm:text-4xl">{title}</h2>
       {description && (
-        <p className={cn("mt-3 text-lg", inverted ? "text-white/75" : "text-muted-foreground")}>{description}</p>
+        <p className={cn("mt-3 text-xl", inverted ? "text-white/75" : "text-muted-foreground")}>{description}</p>
       )}
     </div>
   );

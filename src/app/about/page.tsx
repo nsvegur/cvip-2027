@@ -51,7 +51,7 @@ export default function AboutPage() {
         <div className="grid gap-5 md:grid-cols-3">
           {pillars.map((p) => (
             <Card key={p.title}>
-              <CardHeader><CardTitle className="text-xl">{p.title}</CardTitle></CardHeader>
+              <CardHeader><CardTitle>{p.title}</CardTitle></CardHeader>
               <CardContent className="text-muted-foreground">{p.body}</CardContent>
             </Card>
           ))}

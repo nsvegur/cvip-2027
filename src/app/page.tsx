@@ -65,12 +65,12 @@ export default function HomePage() {
       {/* Quick facts */}
       <section className="relative z-10 -mt-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Card className="grid gap-0 divide-y bg-card py-0 shadow-lg sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <Card className="grid gap-0 bg-card py-0 shadow-lg sm:grid-cols-2 xl:grid-cols-4 xl:divide-x [&>div]:border-b [&>div]:last:border-b-0 sm:[&>div:nth-last-child(-n+2)]:border-b-0 xl:[&>div]:border-b-0">
             {facts.map((f) => (
               <div key={f.label} className="flex items-start gap-3 p-5">
                 <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><f.icon className="size-5" /></span>
                 <div>
-                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{f.label}</p>
+                  <p className="text-base font-semibold tracking-wider text-muted-foreground uppercase">{f.label}</p>
                   <p className="font-medium">{f.value}</p>
                 </div>
               </div>
@@ -125,10 +125,10 @@ export default function HomePage() {
           {topics.map((t) => (
             <Card key={t.title}>
               <CardHeader>
-                <CardTitle className="text-lg">{t.title}</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <ul className="space-y-2.5 text-lg text-muted-foreground">
                   {t.items.map((i) => (
                     <li key={i} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />{i}</li>
                   ))}
@@ -152,7 +152,7 @@ export default function HomePage() {
                 IIT Indore is one of the newer Indian Institutes of Technology, set on a modern campus at Simrol on the
                 Khandwa Road outside Indore, a city known for its food, culture and strong connectivity.
               </p>
-              <p>The campus offers large auditoriums, a central Learning Resource Centre and residences within walking distance.</p>
+              <p>The campus offers large auditoriums, and a central Learning Resource Centre, all within one campus.</p>
             </div>
             <Link href="/venue" className={cn(buttonVariants({ size: "lg" }), "mt-8 h-10 bg-white px-4 text-navy hover:bg-white/90")}>
               Plan your visit <ArrowRightIcon />
@@ -175,7 +175,7 @@ export default function HomePage() {
               <CardHeader>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge>Upcoming</Badge>
-                  <CardTitle className="text-xl">2027 · {site.edition} edition</CardTitle>
+                  <CardTitle>2027 · {site.edition} edition</CardTitle>
                 </div>
                 <CardDescription>{site.host} · {site.dates}</CardDescription>
               </CardHeader>
@@ -186,7 +186,7 @@ export default function HomePage() {
               <span className="absolute top-6 -left-[calc(1.5rem+5px)] size-2.5 rounded-full bg-primary/40 sm:-left-[calc(2rem+5px)]" />
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">{e.year} · {e.edition} edition</CardTitle>
+                  <CardTitle>{e.year} · {e.edition} edition</CardTitle>
                   <CardDescription>{e.host}, {e.place}{e.dates ? ` · ${e.dates}` : ""}</CardDescription>
                 </CardHeader>
               </Card>

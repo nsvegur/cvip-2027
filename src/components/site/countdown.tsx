@@ -27,7 +27,7 @@ export function Countdown({ target }: { target: string }) {
       {parts(diff).map(([label, value]) => (
         <div key={label} className="min-w-16 rounded-xl bg-white/10 px-3 py-2.5 text-center ring-1 ring-white/15 backdrop-blur">
           <div className="text-2xl font-semibold tabular-nums">{now === null ? "--" : String(value).padStart(2, "0")}</div>
-          <div className="text-[0.65rem] tracking-widest text-white/70 uppercase">{label}</div>
+          <div className="text-base tracking-widest text-white/70 uppercase">{label}</div>
         </div>
       ))}
     </div>

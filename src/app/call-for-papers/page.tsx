@@ -17,17 +17,16 @@ export default function CallForPapersPage() {
         <div className="mb-12 max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
             CVIP 2027 invites original, unpublished contributions on all aspects of computer vision and image processing.
-            Accepted and presented papers are expected to be published in a Springer proceedings volume; publication
-            details, formatting and page limits will be confirmed here.
+            Proceedings, formatting and page limits will be confirmed here once finalised by the organising committee.
           </p>
         </div>
         <SectionHeading eyebrow="Topics" title="Areas of interest" description="The list below is indicative. The final topics and tracks will be announced with the full call." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((t) => (
             <Card key={t.title}>
-              <CardHeader><CardTitle className="text-lg">{t.title}</CardTitle></CardHeader>
+              <CardHeader><CardTitle>{t.title}</CardTitle></CardHeader>
               <CardContent>
-                <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                <ul className="list-disc space-y-2 pl-5 text-lg text-muted-foreground">
                   {t.items.map((i) => <li key={i}>{i}</li>)}
                 </ul>
               </CardContent>
@@ -41,7 +40,7 @@ export default function CallForPapersPage() {
           <Accordion defaultValue={["format"]}>
             <AccordionItem value="format">
               <AccordionTrigger>Paper format and length</AccordionTrigger>
-              <AccordionContent>To be announced. Springer LNCS or CCIS templates are the usual format for CVIP.</AccordionContent>
+              <AccordionContent>To be announced.</AccordionContent>
             </AccordionItem>
             <AccordionItem value="review">
               <AccordionTrigger>Review process</AccordionTrigger>

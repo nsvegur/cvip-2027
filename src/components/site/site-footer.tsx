@@ -3,36 +3,34 @@ import Link from "next/link";
 import { MailIcon, MapPinIcon } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
+import { Wordmark } from "@/components/site/wordmark";
 import { nav, site } from "@/lib/site";
 
 const links = nav.flatMap((n) => (n.children ? n.children : n.href ? [{ label: n.label, href: n.href }] : []));
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-navy-deep text-white/80">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <Image src="/images/emblem.png" alt="" width={44} height={44} className="size-11 rounded-full" />
-            <div>
-              <p className="text-lg font-semibold text-white">CVIP 2027</p>
-              <p className="text-sm">{site.edition} {site.fullName}</p>
-            </div>
+    <footer className="bg-navy-deep text-white/80">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.3fr_1.2fr_1fr] lg:px-8">
+        <div className="space-y-6">
+          <div className="flex items-center gap-4">
+            <Image src="/images/emblem.png" alt="" width={56} height={56} className="size-14 rounded-full" />
+            <Wordmark className="text-[2rem]" top="text-white" bottom="text-sky-300" />
           </div>
-          <p className="max-w-md text-sm leading-relaxed">
-            {site.dates}, hosted by the {site.host}.
+          <p className="max-w-md text-lg leading-relaxed">
+            {site.edition} {site.fullName}. {site.dates}, hosted by the {site.host}.
           </p>
-          <ul className="space-y-2 text-sm">
-            <li className="flex gap-2"><MapPinIcon className="mt-0.5 size-4 shrink-0" />{site.address}</li>
-            <li className="flex gap-2"><MailIcon className="mt-0.5 size-4 shrink-0" />
+          <ul className="space-y-3 text-lg">
+            <li className="flex gap-3"><MapPinIcon className="mt-1 size-5 shrink-0" />{site.address}</li>
+            <li className="flex gap-3"><MailIcon className="mt-1 size-5 shrink-0" />
               <a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
             </li>
           </ul>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-1">
-          <p className="mb-3 text-sm font-semibold text-white">Explore</p>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+        <nav aria-label="Footer">
+          <p className="mb-4 text-lg font-semibold text-white">Explore</p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-lg">
             {links.map((l) => (
               <li key={l.href}><Link className="hover:text-white" href={l.href}>{l.label}</Link></li>
             ))}
@@ -40,17 +38,16 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-white">Host institute</p>
-          <ul className="space-y-2 text-sm">
+          <p className="mb-4 text-lg font-semibold text-white">Resources</p>
+          <ul className="space-y-3 text-lg">
             <li><a className="hover:text-white" href={site.hostUrl} target="_blank" rel="noreferrer">IIT Indore website</a></li>
-            <li><a className="hover:text-white" href="https://cvip2026.nitc.ac.in" target="_blank" rel="noreferrer">CVIP 2026 · NIT Calicut</a></li>
             <li><a className="hover:text-white" href="https://link.springer.com/conference/cvip" target="_blank" rel="noreferrer">Past proceedings (Springer)</a></li>
           </ul>
         </div>
       </div>
       <Separator className="bg-white/10" />
-      <div className="mx-auto max-w-7xl px-4 py-5 text-xs text-white/60 sm:px-6 lg:px-8">
-        © 2027 CVIP. Hosted by {site.host}.
+      <div className="mx-auto max-w-7xl px-4 py-6 text-base text-white/60 sm:px-6 lg:px-8">
+        © 2027 CVIP · Hosted by {site.host}
       </div>
     </footer>
   );

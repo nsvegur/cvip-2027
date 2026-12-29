@@ -26,7 +26,7 @@ export default function ImportantDatesPage() {
             {rows.map((r) => (
               <div key={r.label} className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
                 <span className="font-medium">{r.label}</span>
-                {r.date ? <Badge className="px-3 py-3 text-sm">{r.date}</Badge> : <Badge variant="secondary">To be announced</Badge>}
+                {r.date ? <Badge className="px-3 py-3 text-lg">{r.date}</Badge> : <Badge variant="secondary">To be announced</Badge>}
               </div>
             ))}
           </CardContent>

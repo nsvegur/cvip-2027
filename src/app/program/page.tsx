@@ -19,7 +19,7 @@ export default function ProgramPage() {
             <TabsTrigger value="schedule">Schedule</TabsTrigger>
           </TabsList>
           <TabsContent value="keynotes" className="mt-6"><ComingSoon title="Keynote speakers" /></TabsContent>
-          <TabsContent value="tutorials" className="mt-6"><ComingSoon title="Tutorials and workshops" /></TabsContent>
+          <TabsContent value="tutorials" className="mt-6"><ComingSoon title="Tutorials & workshops" /></TabsContent>
           <TabsContent value="schedule" className="mt-6"><ComingSoon title="Conference schedule" /></TabsContent>
         </Tabs>
       </Section>

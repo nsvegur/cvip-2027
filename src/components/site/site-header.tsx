@@ -22,11 +22,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Wordmark } from "@/components/site/wordmark";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const flatLink =
-  "inline-flex h-9 items-center rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 outline-none";
+  "inline-flex h-11 items-center rounded-lg px-3 text-lg font-medium transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 outline-none";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -34,7 +35,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="CVIP 2027 home">
           <Image
             src="/images/emblem.png"
@@ -44,15 +45,10 @@ export function SiteHeader() {
             className="size-10 rounded-full"
             priority
           />
-          <span className="leading-tight">
-            <span className="block text-base font-semibold text-navy">CVIP 2027</span>
-            <span className="block text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
-              {site.hostShort} · {site.dates}
-            </span>
-          </span>
+          <Wordmark />
         </Link>
 
-        <NavigationMenu className="hidden lg:flex" align="end">
+        <NavigationMenu className="hidden xl:flex" align="end">
           <NavigationMenuList className="gap-0.5">
             {nav.map((item) =>
               item.children ? (
@@ -74,7 +70,7 @@ export function SiteHeader() {
                             className="flex-col items-start gap-0.5 p-2.5"
                           >
                             <span className="font-medium">{c.label}</span>
-                            <span className="text-xs text-muted-foreground">{c.description}</span>
+                            <span className="text-base text-muted-foreground">{c.description}</span>
                           </NavigationMenuLink>
                         </li>
                       ))}
@@ -102,14 +98,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/registration"
-            className={cn(buttonVariants({ size: "lg" }), "hidden h-9 px-4 sm:inline-flex")}
+            className={cn(buttonVariants({ size: "lg" }), "hidden sm:inline-flex")}
           >
             Register
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               render={
-                <Button variant="outline" size="icon-lg" className="lg:hidden" aria-label="Open menu" />
+                <Button variant="outline" size="icon-lg" className="xl:hidden" aria-label="Open menu" />
               }
             >
               <MenuIcon />
@@ -122,7 +118,7 @@ export function SiteHeader() {
                 {nav.map((item) =>
                   item.children ? (
                     <div key={item.label} className="flex flex-col gap-1">
-                      <p className="px-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                      <p className="px-2 text-base font-semibold tracking-wider text-muted-foreground uppercase">
                         {item.label}
                       </p>
                       {item.children.map((c) => (
@@ -131,7 +127,7 @@ export function SiteHeader() {
                           href={c.href}
                           onClick={() => setOpen(false)}
                           className={cn(
-                            "rounded-lg px-2 py-2 text-sm font-medium hover:bg-muted",
+                            "rounded-lg px-2 py-2 text-lg font-medium hover:bg-muted",
                             pathname === c.href && "bg-muted text-primary",
                           )}
                         >
@@ -145,7 +141,7 @@ export function SiteHeader() {
                       href={item.href!}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "rounded-lg px-2 py-2 text-sm font-medium hover:bg-muted",
+                        "rounded-lg px-2 py-2 text-lg font-medium hover:bg-muted",
                         pathname === item.href && "bg-muted text-primary",
                       )}
                     >
