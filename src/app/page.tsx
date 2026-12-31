@@ -183,8 +183,7 @@ export default function HomePage() {
                 connectivity.
               </p>
               <p>
-                The campus offers large auditoriums and a central Learning
-                Resource Centre, all within one campus.
+                The campus features a large auditorium and a dedicated Lecture Hall Complex.
               </p>
             </div>
             <Link

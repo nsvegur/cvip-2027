@@ -67,7 +67,7 @@ export const nav: NavItem[] = [
       { label: "Conference Venue", href: "/venue-and-travel/conference-venue" },
       { label: "Accommodation", href: "/venue-and-travel/accommodation" },
       { label: "Travel Information", href: "/venue-and-travel/travel-information" },
-      { label: "Indore Tours Information", href: "/venue-and-travel/indore-tours-information" },
+      { label: "Places to Visit in Indore", href: "/venue-and-travel/places-to-visit-in-indore" },
     ],
   },
   { label: "Registration", href: "/registration" },

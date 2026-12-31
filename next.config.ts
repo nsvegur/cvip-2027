@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     const r = (source: string, destination: string) => ({ source, destination, permanent: true });
     return [
       r("/about", "/"),
+      r("/venue-and-travel/indore-tours-information", "/venue-and-travel/places-to-visit-in-indore"),
       r("/program", "/keynotes"),
       r("/contact", "/#contact"),
       r("/committee", "/committee/organizing-committee"),
