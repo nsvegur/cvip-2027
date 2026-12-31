@@ -5,6 +5,7 @@ import {
   CalendarIcon,
   GraduationCapIcon,
   MapPinIcon,
+  MailIcon,
   BookOpenIcon,
 } from "lucide-react";
 
@@ -19,7 +20,7 @@ import {
 } from "@/components/ui/card";
 import { Countdown } from "@/components/site/countdown";
 import { Section, SectionHeading } from "@/components/site/section";
-import { pastEditions, site, topics } from "@/lib/site";
+import { pastEditions, site, tracks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const facts = [
@@ -129,104 +130,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About */}
+      {/* Introduction */}
       <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="About the conference"
-              title="A meeting place for India's vision community"
-              className="mb-6"
-            />
-            <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
-              <p>
-                CVIP is an annual international conference that brings together
-                researchers, students, practitioners and industry from across
-                India and abroad to present and discuss advances in computer
-                vision, image processing and allied areas of artificial
-                intelligence.
-              </p>
-              <p>
-                In December 2027 the twelfth edition comes to {site.host}, on
-                its Simrol campus in Indore, for four days of keynotes,
-                technical sessions, tutorials and conversation.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/about"
-                className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}
-              >
-                Learn more
-              </Link>
-              <Link
-                href="/committee"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-10 px-4",
-                )}
-              >
-                Meet the committee
-              </Link>
-            </div>
-          </div>
-          <div className="relative grid grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl shadow-md">
-              <Image
-                src="/images/lrc-facade.jpg"
-                alt="Learning Resource Centre, IIT Indore"
-                fill
-                sizes="(min-width:1024px) 40vw, 90vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
-              <Image
-                src="/images/nalanda.jpg"
-                alt="Nalanda Auditorium"
-                fill
-                sizes="(min-width:1024px) 20vw, 45vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
-              <Image
-                src="/images/pod.jpg"
-                alt="Residential PODs reflected in water"
-                fill
-                sizes="(min-width:1024px) 20vw, 45vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Scope */}
-      <Section tone="muted">
-        <SectionHeading
-          eyebrow="Scope"
-          title="Research areas of interest"
-          description="CVIP welcomes original work across the breadth of computer vision and image processing. The final list of topics and tracks will be confirmed in the call for papers."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {topics.map((t) => (
-            <Card key={t.title}>
-              <CardHeader>
-                <CardTitle>{t.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2.5 text-lg text-muted-foreground">
-                  {t.items.map((i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+        <SectionHeading eyebrow="Welcome" title="Introduction" className="mb-6" />
+        <p className="max-w-5xl text-lg leading-relaxed text-muted-foreground">
+          CVIP 2027, the 12th International Conference on Computer Vision &amp;
+          Image Processing will be held at Indian Institute of Technology Indore
+          (IIT Indore), Indore, Madhya Pradesh, India from December 8–11, 2027.
+          CVIP is a premier annual conference focused on Computer Vision and
+          Image Processing. It provides a great platform for students, and
+          people across academia and industry to present their research results
+          and foster collaborations. Previous editions of CVIP were held at NIT
+          Calicut (2026), IIT Ropar (2025), IIITDM Kancheepuram (2024), IIT
+          Jammu (2023), VNIT Nagpur (2022), IIT Ropar (2021), IIIT Allahabad
+          (2020), MNIT Jaipur (2019), IIITDM Jabalpur (2018), and IIT Roorkee
+          (2017 and 2016). Papers in the main technical program must describe
+          high-quality original research. Prospective authors are invited to
+          submit their original research contribution in the following tracks:
+        </p>
+        <div className="mt-10 rounded-2xl bg-muted/70 p-6 sm:p-10">
+          <h3 className="mb-8 text-center text-2xl font-semibold text-primary sm:text-3xl">
+            Conference Tracks
+          </h3>
+          <ul className="gap-y-3 text-lg text-foreground/85 md:columns-2 md:gap-x-12">
+            {tracks.map((t) => (
+              <li key={t} className="mb-3 flex break-inside-avoid gap-3">
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
@@ -251,13 +184,13 @@ export default function HomePage() {
             />
             <div className="space-y-4 text-lg leading-relaxed text-white/80">
               <p>
-                IIT Indore is one of the newer Indian Institutes of Technology,
-                set on a modern campus at Simrol on the Khandwa Road outside
-                Indore, a city known for its food, culture and strong
+                IIT Indore is one of the second-generation Indian Institutes of
+                Technology, set on a modern campus at Simrol on the Khandwa
+                Road. Indore is a city known for its food, culture and strong
                 connectivity.
               </p>
               <p>
-                The campus offers large auditoriums, and a central Learning
+                The campus offers large auditoriums and a central Learning
                 Resource Centre, all within one campus.
               </p>
             </div>
@@ -279,40 +212,35 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="History"
           title="CVIP over the years"
-          description="From Nagpur to Calicut, CVIP moves to a new host institute each year. Here are the most recent editions."
+          description="CVIP moves to a new host institute each year. Here is every edition since 2016."
         />
-        <ol className="relative space-y-4 border-l-2 border-primary/20 pl-6 sm:pl-8">
-          <li className="relative">
-            <span className="absolute top-6 -left-[calc(1.5rem+7px)] size-3 rounded-full bg-primary ring-4 ring-primary/20 sm:-left-[calc(2rem+7px)]" />
-            <Card className="border-primary/30 bg-primary/5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Card className="border-primary/30 bg-primary/5 sm:col-span-2 lg:col-span-3">
+            <CardHeader>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge>Upcoming</Badge>
+                <CardTitle>
+                  2027 · {site.edition} edition · {site.host}
+                </CardTitle>
+              </div>
+              <CardDescription>
+                {site.city} · {site.dates}
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          {pastEditions.map((e) => (
+            <Card key={e.year}>
               <CardHeader>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge>Upcoming</Badge>
-                  <CardTitle>2027 · {site.edition} edition</CardTitle>
-                </div>
+                <CardTitle>
+                  {e.year} · {e.edition} edition
+                </CardTitle>
                 <CardDescription>
-                  {site.host} · {site.dates}
+                  {e.host}, {e.place}
                 </CardDescription>
               </CardHeader>
             </Card>
-          </li>
-          {pastEditions.map((e) => (
-            <li key={e.year} className="relative">
-              <span className="absolute top-6 -left-[calc(1.5rem+5px)] size-2.5 rounded-full bg-primary/40 sm:-left-[calc(2rem+5px)]" />
-              <Card>
-                <CardHeader>
-                  <CardTitle>
-                    {e.year} · {e.edition} edition
-                  </CardTitle>
-                  <CardDescription>
-                    {e.host}, {e.place}
-                    {e.dates ? ` · ${e.dates}` : ""}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
           ))}
-        </ol>
+        </div>
         <Link
           href="/past-editions"
           className={cn(
@@ -322,6 +250,40 @@ export default function HomePage() {
         >
           All past editions <ArrowRightIcon />
         </Link>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" tone="muted">
+        <SectionHeading eyebrow="Get in touch" title="Contact Us" />
+        <div className="grid gap-5 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPinIcon className="size-5 text-primary" /> Address
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-muted-foreground">
+              CVIP 2027 Organising Committee
+              <br />
+              {site.address}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MailIcon className="size-5 text-primary" /> Email
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <a
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                href={`mailto:${site.email}`}
+              >
+                {site.email}
+              </a>
+            </CardContent>
+          </Card>
+        </div>
       </Section>
     </>
   );

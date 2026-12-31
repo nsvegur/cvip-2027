@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Past Editions" };
 export default function PastEditionsPage() {
   return (
     <>
-      <PageHeader eyebrow="Conference" title="Past Editions" description="CVIP travels to a new host institute every year. Recent editions are listed below." image="/images/pod.jpg" />
+      <PageHeader eyebrow="Conference" title="Past Editions" description="CVIP travels to a new host institute every year. All editions since 2016 are listed below." image="/images/pod.jpg" />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
           <Card className="border-primary/30 bg-primary/5 md:col-span-2">

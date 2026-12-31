@@ -27,7 +27,7 @@ import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const flatLink =
-  "inline-flex h-11 items-center rounded-lg px-3 text-lg font-medium transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 outline-none";
+  "inline-flex h-11 items-center rounded-lg px-2 text-[0.9rem] font-medium whitespace-nowrap 2xl:text-base transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 outline-none";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -48,8 +48,8 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
 
-        <NavigationMenu className="hidden xl:flex" align="end">
-          <NavigationMenuList className="gap-0.5">
+        <NavigationMenu className="hidden shrink-0 xl:flex" align="end">
+          <NavigationMenuList className="gap-0">
             {nav.map((item) =>
               item.children ? (
                 <NavigationMenuItem key={item.label}>
@@ -61,16 +61,21 @@ export function SiteHeader() {
                     {item.label}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-72 gap-0.5 p-1">
+                    <ul className="grid w-80 gap-0.5 p-1">
                       {item.children.map((c) => (
                         <li key={c.href}>
                           <NavigationMenuLink
-                            render={<Link href={c.href} />}
+                            render={
+                              c.external ? (
+                                <a href={c.href} target="_blank" rel="noreferrer" />
+                              ) : (
+                                <Link href={c.href} />
+                              )
+                            }
                             active={pathname === c.href}
-                            className="flex-col items-start gap-0.5 p-2.5"
+                            className="p-2.5 font-medium"
                           >
-                            <span className="font-medium">{c.label}</span>
-                            <span className="text-base text-muted-foreground">{c.description}</span>
+                            {c.label}
                           </NavigationMenuLink>
                         </li>
                       ))}
@@ -98,7 +103,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/registration"
-            className={cn(buttonVariants({ size: "lg" }), "hidden sm:inline-flex")}
+            className={cn(buttonVariants({ size: "lg" }), "hidden sm:inline-flex xl:hidden")}
           >
             Register
           </Link>
@@ -126,6 +131,7 @@ export function SiteHeader() {
                           key={c.href}
                           href={c.href}
                           onClick={() => setOpen(false)}
+                          {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
                           className={cn(
                             "rounded-lg px-2 py-2 text-lg font-medium hover:bg-muted",
                             pathname === c.href && "bg-muted text-primary",
