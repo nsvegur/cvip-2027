@@ -11,7 +11,7 @@ export default function CallForPapersPage() {
     <>
       <PageHeader eyebrow="Calls" title="Call for Papers" description="Original research in computer vision, image processing and allied areas." image="/images/lrc-reflections.jpg" />
       <Section>
-        <p className="max-w-4xl text-lg leading-relaxed text-muted-foreground">
+        <p className="text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
           CVIP 2027 welcomes high-quality original research that represents methodological innovations in the area of
           artificial intelligence, computer vision and image processing and other allied areas. Prospective authors are
           invited to submit their original contribution. Tracks for CVIP 2027 include, but are not limited to:
@@ -27,7 +27,7 @@ export default function CallForPapersPage() {
             ))}
           </ul>
         </div>
-        <p className="mt-10 max-w-4xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-10 text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
           Proceedings and indexing details for CVIP 2027 will be confirmed here.
         </p>
       </Section>

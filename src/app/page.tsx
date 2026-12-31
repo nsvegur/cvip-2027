@@ -18,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CampusSlider } from "@/components/site/campus-slider";
 import { Countdown } from "@/components/site/countdown";
 import { Section, SectionHeading } from "@/components/site/section";
 import { pastEditions, site, tracks } from "@/lib/site";
@@ -133,7 +134,7 @@ export default function HomePage() {
       {/* Introduction */}
       <Section>
         <SectionHeading eyebrow="Welcome" title="Introduction" className="mb-6" />
-        <p className="max-w-5xl text-lg leading-relaxed text-muted-foreground">
+        <p className="text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
           CVIP 2027, the 12th International Conference on Computer Vision &amp;
           Image Processing will be held at Indian Institute of Technology Indore
           (IIT Indore), Indore, Madhya Pradesh, India from December 8–11, 2027.
@@ -166,15 +167,7 @@ export default function HomePage() {
       {/* Host institute */}
       <Section tone="navy">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-white/15">
-            <Image
-              src="/images/auditorium.jpg"
-              alt="Lecture hall with tiered seating at IIT Indore"
-              fill
-              sizes="(min-width:1024px) 40vw, 90vw"
-              className="object-cover"
-            />
-          </div>
+          <CampusSlider />
           <div>
             <SectionHeading
               inverted
@@ -182,7 +175,7 @@ export default function HomePage() {
               title="Indian Institute of Technology Indore"
               className="mb-6"
             />
-            <div className="space-y-4 text-lg leading-relaxed text-white/80">
+            <div className="space-y-4 text-justify text-lg leading-relaxed text-white/80 hyphens-auto">
               <p>
                 IIT Indore is one of the second-generation Indian Institutes of
                 Technology, set on a modern campus at Simrol on the Khandwa
